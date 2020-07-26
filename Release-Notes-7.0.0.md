@@ -61,6 +61,27 @@ set in AE's configuration file will be used instead.
 The number of crank turns it takes to finish processing the recipe can be set
 using the `turns` property.
 
+### Bug Fixes and Performance Enhancements
+
+-   Changed internal implementation of energy grids to prevent very rarely
+    occurring problems with QNBs causing crashes when they cut the grid
+    connection while power is being extracted
+
+-   Ensure that the inherent energy buffer of the Grid is always last when power
+    is extracted to prevent unintended brownouts from occurring (if the internal
+    buffer cannot fulfill an energy request, the network is immediately powered
+    down)
+
+-   Changed implementation of multiblocks to be more robust against unintended
+    creation of two overlapping multiblocks
+
+-   Fixed a fluid dupe bug that occurred when fluid interfaces were injecting
+    partial fluid amounts into the network (i.e. into fluid formation planes)
+
+-   Fixed identity annihilation planes not being able to correctly use silk
+    touch. They now use a “virtual” silk touch tool and query the blocks loot
+    table with it
+
 API Changes
 -----------
 
@@ -119,6 +140,12 @@ Drive/Chest tile entity.
     additional tooltip lines specific to storage cells (bytes used, etc.).
 
 -   Added `ICraftingHelper` to make interacting with AE encoded patterns easier.
+
+-   The recipe registries have been removed in favor of the Vanilla recipe JSON
+    files (see above).
+
+-   The ability to register item tags as valid ammo has been added to
+    `IMatterCannonAmmoRegistry`.
 
 Behind the Scenes
 -----------------
