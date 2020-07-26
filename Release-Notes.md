@@ -4,6 +4,12 @@
 
 ## 7.0.0-beta
 
+### New Drive and Chest Models
+
+The ME Drive and ME Chest have new models that include 3D models for the inserted storage cells.
+
+
+
 ### Removed Custom Recipe System
 
 Recipes for AE2's machines are now defined using Vanilla recipe JSON files and can be overridden using data packs.
