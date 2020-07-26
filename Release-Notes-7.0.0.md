@@ -1,18 +1,31 @@
-Release Notes
-=============
+Release Notes 7.0.x
+===================
 
 \*\* These release notes are a work in progress and not complete \*\*
 
-7.0.0
------
-
-### Compatibility
+Compatibility
+-------------
 
 Minecraft Version: 1.15.2
 
 Forge Version: 31.2.31
 
-### New Drive and Chest Models
+Improved Meteorites
+-------------------
+
+Meteorites can now generate in more environments and can handle rivers and
+generate underwater:
+
+![](images/meteorite_lake.jpg)
+
+![](images/meteorite_underwater.jpg)
+
+Meteorites have also been ported to use the standard Vanilla systems that are
+also used for strongholds and other structures. This means that admins can now
+find them using `/locate appliedenergistics2:meteorite`.
+
+New Drive and Chest Models
+--------------------------
 
 The ME Drive and ME Chest have new models that include 3D models for the
 inserted storage cells.
@@ -21,7 +34,8 @@ inserted storage cells.
 
 Addons can customize the 3D model used for their cells as well.
 
-### Migrated to Vanilla JSON Recipes
+Migrated to Vanilla JSON Recipes
+--------------------------------
 
 Recipes for AE2's machines are now defined using Vanilla recipe JSON files and
 can be overridden using data packs.
@@ -34,7 +48,7 @@ Most recipe files can be found in the
 but since some of them are generated at build-time, we recommend to check out
 the `data/appliedenergistics2/recipes` folder in the released jar files.
 
-#### Inscriber Recipes
+### Inscriber Recipes
 
 [Example: Calculation
 Processor](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/master/src/main/resources/data/appliedenergistics2/recipes/inscriber/calculation_processor.json)
@@ -45,7 +59,7 @@ only consume the `middle` input. In addition to the `middle` input, an optional
 `top` and `bottom` input can be specified. The inputs correspond to the slots in
 the inscriber GUI.
 
-#### Grindstone Recipes
+### Grindstone Recipes
 
 [Example: Gold
 Dust](https://github.com/AppliedEnergistics/Applied-Energistics-2/blob/master/src/main/resources/data/appliedenergistics2/recipes/grinder/gold_dust_ore.json)
@@ -61,7 +75,8 @@ set in AE's configuration file will be used instead.
 The number of crank turns it takes to finish processing the recipe can be set
 using the `turns` property.
 
-### Bug Fixes and Performance Enhancements
+Bug Fixes and Performance Enhancements
+--------------------------------------
 
 -   Changed internal implementation of energy grids to prevent very rarely
     occurring problems with QNBs causing crashes when they cut the grid
