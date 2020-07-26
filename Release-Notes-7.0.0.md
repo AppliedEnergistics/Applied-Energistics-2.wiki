@@ -3,8 +3,14 @@ Release Notes
 
 \*\* These release notes are a work in progress and not complete \*\*
 
-7.0.0-beta
-----------
+7.0.0
+-----
+
+### Compatibility
+
+Minecraft Version: 1.15.2
+
+Forge Version: 31.2.31
 
 ### New Drive and Chest Models
 
@@ -54,3 +60,70 @@ set in AE's configuration file will be used instead.
 
 The number of crank turns it takes to finish processing the recipe can be set
 using the `turns` property.
+
+API Changes
+-----------
+
+### Bootstrapping Changes
+
+Forge will now initialize mods concurrently, which means access to the AE API
+might also occur concurrently. To control the order in which AE addons interact
+with the AE API, we have reintroduced the `AEAddon` concept.
+
+In order for your mod to gain access to the AE API, you need to include a class
+in your mod that satisfies the following:
+
+-   It is annotated with the `AEAddon` annotation
+
+-   It implements the `IAEAddon` interface
+
+AE will then instantiate and call all of these classes at the end of AE’s common
+setup callback. Please see the Javadoc of `AEAddon` and `IAEAddon` for more
+details on this mechanism. AE guarantees that only one mod at a time will be
+called to avoid synchronization issues.
+
+### Flattened Item IDs
+
+Due to the removal of item metadata, the centralized material and part items
+have been removed and instead all items, materials and parts are now registered
+as individual items.
+
+### Conditional Block and Item Registration
+
+Since Forge now encourages mods to always register their blocks and items
+regardless of configuration settings, AE will always register all of its blocks
+and items. Disabling specific functionality is now done via removal of recipes
+using data packs.
+
+### Cell Model Registry
+
+Due to storage cells now having visible 3D models, you will need to register
+your models with the AE API if you add new storage cells and want them to have a
+specific look.
+
+Given the AE API `api` , you can get access to the new cell registry using
+`api.client().cells()`. For details on how to register your cell models, see the
+Javadoc for the `registerModel` method in `ICellModelRegistry`.
+
+We recommend that you use the existing cell models as a base for your own
+models. They can be found in
+`assets/appliedenergistics2/models/block/drive/cell/`, and if you only change
+textures, we recommend using the same base model they all use.
+
+The LED on the front of the storage cell will also be drawn automatically by the
+Drive/Chest tile entity.
+
+### Miscellaneous
+
+-   Added `IClientHelper#addCellInformation` to gain access to the standard
+    additional tooltip lines specific to storage cells (bytes used, etc.).
+
+-   Added `ICraftingHelper` to make interacting with AE encoded patterns easier.
+
+Behind the Scenes
+-----------------
+
+-   Migrated from Travis to Github Actions
+
+-   Introduced automated code formatting using
+    [spotless](https://github.com/diffplug/spotless)
