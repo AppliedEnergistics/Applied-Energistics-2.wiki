@@ -97,6 +97,8 @@ Bug Fixes and Performance Enhancements
     touch. They now use a “virtual” silk touch tool and query the blocks loot
     table with it
 
+-   Tiny TNT can now be ignited by flint & steel again
+
 API Changes
 -----------
 
