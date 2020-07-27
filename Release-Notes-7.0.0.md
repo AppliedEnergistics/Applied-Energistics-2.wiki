@@ -165,7 +165,15 @@ Drive/Chest tile entity.
 Behind the Scenes
 -----------------
 
--   Migrated from Travis to Github Actions
+-   Migrated from Travis to Github Actions, as well as Github Packages
+
+-   New developer commands (enable in config)
+
+    -   `/ae2 testmeteorites` lists the closest 10 meteorites, their properties,
+        and a link to teleport to them. (This one takes a while)
+
+    -   `/ae2 testoregen` will sample a large surrounding area for quartz and
+        charged quartz ore and list the statistical distribution.
 
 -   Introduced automated code formatting using
     [spotless](https://github.com/diffplug/spotless)
