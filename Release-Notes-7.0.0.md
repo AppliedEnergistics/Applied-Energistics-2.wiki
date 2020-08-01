@@ -102,6 +102,22 @@ Bug Fixes and Performance Enhancements
 API Changes
 -----------
 
+### Semantic Versioning
+
+We switched to using [semantic versioning](https://semver.org/) (semver) with 1.15 and onwards.
+It is highly recommend to specify an upper bound for any mod depending on AE2. E.g. use `versionRange="[7.0.0,8.0.0)"` in your `mods.toml`.
+Moving from to 7.y.z to 8.0.0 will be some sort of break. Either due to an API break on our side or a major minecraft update.
+For the first case an upper bound allows to fail gracefull and display the player an error about the mods being incompatible instead of forcing them to deal with random crashes without obvious causes. An error further allows them to easily deal with it. For example they can decide to wait with updating AE2 until all dependencies are up to date.
+
+Neverthless we will still adhere to a alpha -> beta -> release/stable cycle indicated by adding the respective identifier to a semver.
+The guidelines in regards to alpha and beta version are as following:
+
+* **alpha**: During this stage API breaks can still happen and should be expected. For new major version this can happen to anything and for minor ones to newly added features. This should be mostly used to evaluate changes, submit feedback, and allow us to apply it.
+
+* **beta**: This stage can be considered stable. Breaking changes might still occur in case of no other option available, but should be kept to a minimum.
+
+* **release**: Must be considered stable. Only bugfixes will happen. If these would enforce an API break, they will be postponed to a later version and not fixed now.
+
 ### Bootstrapping Changes
 
 Forge will now initialize mods concurrently, which means access to the AE API
